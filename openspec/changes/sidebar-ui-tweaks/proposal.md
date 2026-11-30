@@ -17,7 +17,7 @@ Small UI problems in the sidebar header and in the page annotations:
 - New custom icon for the page annotations tab: a page with a speech bubble.
 - Header order: bell, notebooks, ontologies, page annotations, close.
 - The label in front of a subject, in the semantic section of the edit modal and on the annotation cards (AI previews included), reads "Link" instead of "About".
-- The AI modal on the whole page shows, under the instructions field, "Only the first 6,000 characters of the page text are sent to the AI." (the number is the page text limit).
+- The AI modal on the whole page shows, under the instructions field, "To give the AI some context, the beginning of the page is sent along with your instructions."
 - PDF viewer: the maintenance notice content stays fixed under the header like the header itself; the PDF scroll moves only the annotations container.
 - No backend changes.
 
