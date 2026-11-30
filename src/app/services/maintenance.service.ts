@@ -106,7 +106,7 @@ export class MaintenanceService {
 
   /**
    * The words of a notice: maintenance, or, for a client the notice targets by version, an
-   * update request (extension) or a reload request (other builds).
+   * update request (extension) or a wait for the new version (other builds).
    */
   texts(notice: MaintenanceNotice): MaintenanceTexts {
     let key = 'maintenance#';
