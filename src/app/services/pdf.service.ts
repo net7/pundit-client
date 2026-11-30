@@ -162,9 +162,19 @@ export class PdfService {
     return pathSegments[pathSegments.length - 1];
   }
 
+  /**
+   * Moves the sidebar annotations with the document. The maintenance notice
+   * reuses the sidebar classes but does not follow the document: it is left
+   * where it is (and there is no annotations container while it is shown).
+   */
   onScroll({ target }: { target: any }) {
-    const { shadowRoot } = document.getElementsByTagName('pnd-root')[0];
-    const sidebarAnnotationsContainer = shadowRoot!.querySelector('.pnd-sidebar__content') as HTMLElement;
+    const shadowRoot = document.getElementsByTagName('pnd-root')[0]?.shadowRoot;
+    const sidebarAnnotationsContainer = shadowRoot?.querySelector(
+      '.pnd-sidebar__content:not(.pnd-maintenance-content)'
+    ) as HTMLElement | null;
+    if (!sidebarAnnotationsContainer) {
+      return;
+    }
     const { scrollTop } = target;
     sidebarAnnotationsContainer.style.marginTop = `${-scrollTop}px`;
   }
