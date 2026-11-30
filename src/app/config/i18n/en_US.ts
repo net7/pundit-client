@@ -1,4 +1,5 @@
 import maintenance from './en_US.maintenance';
+import siteAccess from './en_US.site-access';
 
 export default {
   // tooltip
@@ -27,8 +28,8 @@ export default {
   "editmodal#semantic_predicate_total": "Type to search among {total} predicates",
   "editmodal#semantic_default_option": "Use \"{value}\" as",
   "editmodal#semantic_open_uri": "Open in a new tab",
-  "editmodal#semantic_subject_label": "About",
-  "annotation#semantic_subject_about": "About",
+  "editmodal#semantic_subject_label": "Link",
+  "annotation#semantic_subject_about": "Link",
   "editmodal#semantic_subject_placeholder": "Search an entity or class, or type a URI",
   "editmodal#semantic_subject_hint": "Type to search the classes and entities of your ontologies, or type a URI",
   "editmodal#semantic_subject_no_results": "No class or entity found in your ontologies",
@@ -43,6 +44,7 @@ export default {
   "editmodal#ai_generate": "Generate",
   "editmodal#ai_save_all": "Save all",
   "editmodal#ai_placeholder": "What should the AI do?",
+  "editmodal#ai_page_text_notice": "To give the AI some context, the beginning of the page is sent along with your instructions.",
   "editmodal#ai_annotation_type": "Annotation type:",
   "editmodal#ai_type_comment": "Comment",
   "editmodal#ai_type_highlight": "Highlight",
@@ -85,6 +87,8 @@ export default {
   "toast#login_error_title": "Oops! Something went wrong",
   "toast#login_error_text":
     "There was a problem during login / registration, please try again later.",
+  "toast#login_already_signed_in_text":
+    "You are already signed in with another account. Sign out first.",
   "toast#working": "Working...",
   "toast#annotationsave_success_title": "Annotation saved",
   "toast#annotationsave_success_text":
@@ -123,6 +127,7 @@ export default {
   "toast#genericerror_title": "Sorry there was a problem",
   "toast#genericerror_text":
     "The system might be too busy, please try again later.",
+  ...siteAccess,
   "toast#rootelementexists_title": "Pundit loaded!",
   "toast#rootelementexists_text":
     "There is a version of pundit already loaded on this website.",
