@@ -174,9 +174,9 @@ describe('MainLayoutAppEventsHandler', () => {
       expect(en_US).toHaveProperty(['tooltip#aiRequest']);
     });
 
-    it('warns in the AI modal that only the beginning of the page text is sent', () => {
-      expect(en_US['editmodal#ai_page_text_notice'].replace('{limit}', '6,000'))
-        .toBe('Only the first 6,000 characters of the page text are sent to the AI.');
+    it('tells in the AI modal that the beginning of the page is sent', () => {
+      expect(en_US['editmodal#ai_page_text_notice'])
+        .toBe('To give the AI some context, the beginning of the page is sent along with your instructions.');
     });
 
     it('titles the modal with the page URL when there is no title', () => {

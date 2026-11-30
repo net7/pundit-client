@@ -22,7 +22,7 @@
 ## 4. Labels and notices
 
 - [x] 4.1 `en_US.ts`: semantic subject label "Link" instead of "About" (edit modal and annotation cards)
-- [x] 4.2 AI request section: optional `notice` under the instructions; the page modal passes "Only the first {limit} characters of the page text are sent to the AI." with `PAGE_TEXT_LIMIT`
+- [x] 4.2 AI request section: optional `notice` under the instructions; the page modal passes "To give the AI some context, the beginning of the page is sent along with your instructions."
 - [x] 4.3 Specs: notice key in en_US and in the page modal params
 
 ## 5. PDF viewer sidebar
