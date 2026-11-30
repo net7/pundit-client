@@ -58,7 +58,7 @@ describe('SemanticAnnotationSectionComponent', () => {
       ]);
   });
 
-  it('shows an AI annotation with element subjects in the same "About" groups', () => {
+  it('shows an AI annotation with element subjects in the same "Link" groups', () => {
     const SH = 'http://example.org/shakespeare#';
     const portia = { uri: `${SH}Portia`, label: 'Portia', elementType: 'entity' as const };
     const bassanio = { uri: `${SH}Bassanio`, label: 'Bassanio', elementType: 'entity' as const };
