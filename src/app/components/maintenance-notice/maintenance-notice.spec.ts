@@ -101,15 +101,15 @@ describe('MaintenanceNoticeComponent', () => {
   it('asks an outdated extension to update', () => {
     (env as { chromeExt: boolean }).chromeExt = true;
     const { el } = render(() => textsOf(true));
-    expect(el.querySelector('.pnd-maintenance-notice')!.textContent).toContain('Update Pundit');
-    expect(el.querySelector('.pnd-maintenance-status')!.textContent).toContain('Update required');
+    expect(el.querySelector('.pnd-maintenance-notice')!.textContent).toContain('This version of Pundit is out of date');
+    expect(el.querySelector('.pnd-maintenance-status')!.textContent).toContain('Pundit update required');
     expect(el.querySelector('.pnd-maintenance-notice')!.textContent)
       .toContain('as soon as it is available');
   });
 
-  it('asks an outdated embed to reload the page', () => {
+  it('tells an outdated embed that annotations come back with the new version', () => {
     const { el } = render(() => textsOf(true));
     expect(el.querySelector('.pnd-maintenance-notice')!.textContent)
-      .toContain('Reload the page to keep annotating.');
+      .toContain('as soon as the page loads the new version');
   });
 });

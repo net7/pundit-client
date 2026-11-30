@@ -221,15 +221,15 @@ describe('MaintenanceService', () => {
     it('asks the extension to update', () => {
       const { chromeExt } = env;
       (env as { chromeExt: boolean }).chromeExt = true;
-      expect(service.texts({ id: 'maintenance', outdated: true }).title).toBe('Update Pundit');
+      expect(service.texts({ id: 'maintenance', outdated: true }).title).toBe('This version of Pundit is out of date');
       (env as { chromeExt: boolean }).chromeExt = chromeExt;
     });
 
-    it('asks the embed to reload the page', () => {
+    it('tells the embed that annotations come back with the new version', () => {
       expect(service.texts({ id: 'maintenance', outdated: true })).toEqual({
-        label: 'Reload required',
-        title: 'Pundit has been updated',
-        text: 'Reload the page to keep annotating.',
+        label: 'Pundit update required',
+        title: 'This version of Pundit is out of date',
+        text: 'Annotations will be available again as soon as the page loads the new version.',
       });
     });
   });

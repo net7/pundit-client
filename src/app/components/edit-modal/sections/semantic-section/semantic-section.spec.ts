@@ -488,7 +488,7 @@ describe('SemanticSectionComponent > object autocomplete', () => {
       const appEvents = new MainLayoutAppEventsHandler({} as any, {} as any) as any;
       create(appEvents.getSemanticData(content));
 
-      // relations about the selection first, then one "About" block per subject
+      // relations about the selection first, then one "Link" block per subject
       expect(component.getGroupRows(component.fragmentGroup!).map(({ row }) => row.predicate.picked?.label))
         .toEqual(['identifies']);
       expect(component.subjectGroups.map(({ subject }) => subject.picked?.label)).toEqual(['Portia', 'Bassanio']);

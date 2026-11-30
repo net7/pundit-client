@@ -49,6 +49,9 @@ export enum CrossMsgRequestId {
   OntologyList = 'ontology.list',
   OntologySaveSelection = 'ontology.saveSelection',
   OntologySearchElements = 'ontology.searchElements',
+  // extension access
+  ExtensionHasApiAccess = 'extension.hasApiAccess',
+  ExtensionRequestApiAccess = 'extension.requestApiAccess',
   // client status (maintenance notice)
   ClientStatusGet = 'clientStatus.get',
 }

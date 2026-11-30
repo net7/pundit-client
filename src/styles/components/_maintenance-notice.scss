@@ -37,6 +37,11 @@
     }
 }
 
+// content: fixed like the header, it does not follow the page (or the PDF) scroll
+.pnd-sidebar__content.pnd-maintenance-content {
+    position: fixed;
+}
+
 // content: the notice, part of the sidebar
 .pnd-maintenance-notice {
     margin-top: variables.$sidebar-header-height + variables.$space * 2;

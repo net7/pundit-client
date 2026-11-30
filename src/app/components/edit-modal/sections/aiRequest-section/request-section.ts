@@ -27,6 +27,8 @@ export type AiRequestSectionValue = AiRequestSectionObjectValue | null;
 export type AiRequestSectionOptions = {
   label: string;
   placeholder?: string;
+  /** Note shown under the instructions, e.g. what the request sends to the AI. */
+  notice?: string;
   /**
    * Annotation types offered, in this order; the first is the default when
    * there is no initial value. Absent: all four, highlight first by default.

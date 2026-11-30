@@ -139,7 +139,7 @@ describe('MainLayoutAppEventsHandler', () => {
     beforeAll(() => {
       translate.setDefaultLang('en');
       translate.setCurrentLang('en');
-      ['editmodal#ai_label', 'toast#ai_unavailable_title', 'toast#ai_error_no_active_api_key', 'toast#ai_error_open_settings']
+      ['editmodal#ai_label', 'editmodal#ai_page_text_notice', 'toast#ai_unavailable_title', 'toast#ai_error_no_active_api_key', 'toast#ai_error_open_settings']
         .forEach((key) => translate.setLangTranslation('en', key, key));
     });
 
@@ -166,11 +166,17 @@ describe('MainLayoutAppEventsHandler', () => {
           focus: true,
           options: {
             label: 'editmodal#ai_label',
+            notice: 'editmodal#ai_page_text_notice',
             annotationTypes: ['comment', 'tags', 'semantic_annotation'],
           },
         }],
       });
       expect(en_US).toHaveProperty(['tooltip#aiRequest']);
+    });
+
+    it('warns in the AI modal that only the beginning of the page text is sent', () => {
+      expect(en_US['editmodal#ai_page_text_notice'].replace('{limit}', '6,000'))
+        .toBe('Only the first 6,000 characters of the page text are sent to the AI.');
     });
 
     it('titles the modal with the page URL when there is no title', () => {

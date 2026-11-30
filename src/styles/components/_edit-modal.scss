@@ -102,6 +102,13 @@
         color: variables.$color-text-light;
     }
 
+    // note under the instructions (e.g. how much page text is sent)
+    &__ai-request-notice {
+        margin-top: variables.$space * 0.75;
+        font-size: variables.$font-size-s;
+        color: variables.$color-text-light;
+    }
+
     &__ai-request-options {
         margin-top: variables.$space * 1.5;
     }
@@ -355,7 +362,7 @@
         }
     }
 
-    // "About" in front of the subject
+    // "Link" in front of the subject
     &__semantic-subject-label {
         flex-shrink: 0;
         font-size: variables.$font-size-s;

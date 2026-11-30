@@ -10,6 +10,9 @@
       (input)="onInput($any($event.target).value)"
     ></textarea>
   </div>
+  @if (data.options.notice) {
+  <div class="pnd-edit-modal__ai-request-notice">{{ data.options.notice }}</div>
+  }
   <div class="pnd-edit-modal__ai-request-options">
     <div class="pnd-edit-modal__ai-request-options-label">{{ annotationTypeLabel }}</div>
     <div class="pnd-edit-modal__ai-request-chips">

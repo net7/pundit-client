@@ -1,24 +1,40 @@
-import { CommunicationSettings } from 'src/communication';
-// import mixpanel from 'mixpanel-browser';
 import { CommonEventType } from '../../../../common/types';
 import { onBrowserActionClicked } from '.';
 import * as helpers from '../helpers';
 import { ChromeExtStorage } from '../storage';
 import { ChromeExtStorageKey } from '../../types';
 
-// webpack build env variables
-declare const API_BASE_URL: string;
-
 type RuntimeMessage = {
   type: string;
   payload: any;
+};
+
+/** Whether the user switched Pundit on in the tab, read as checkActiveState does. */
+const isTabActive = (tabId?: number) => (
+  ChromeExtStorage.get(`${ChromeExtStorageKey.Active}.${tabId}`).then((active) => !!active)
+);
+
+/**
+ * Serves a request of the page only in a tab where the user switched Pundit on: the app is
+ * loaded only there, so no legitimate request is lost. Otherwise nothing is sent or answered.
+ */
+const whenTabActive = (tab: chrome.tabs.Tab, serve: () => void) => {
+  isTabActive(tab.id).then((active) => {
+    if (active) {
+      serve();
+    }
+  });
 };
 
 export const onContentScriptMessage = (
   message: RuntimeMessage,
   sender: chrome.runtime.MessageSender
 ) => {
-  const tab = sender.tab!;
+  // only this extension's content scripts, in a tab
+  if (sender.id !== chrome.runtime.id || !sender.tab) {
+    return;
+  }
+  const { tab } = sender;
   const { type, payload } = message;
   switch (type) {
     case CommonEventType.AnnotationsUpdate:
@@ -29,24 +45,12 @@ export const onContentScriptMessage = (
       onBrowserActionClicked(tab);
       break;
     case CommonEventType.CrossMsgRequest:
-      helpers.doCrossMessageRequest(tab, payload);
-      break;
-    case CommonEventType.InitCommunicationSettings:
-      // communication config
-      CommunicationSettings.apiBaseUrl = payload.apiBaseUrl;
-      CommunicationSettings.authBaseUrl = payload.authBaseUrl;
-      // storage save to future use
-      ChromeExtStorage.set(ChromeExtStorageKey.ApiBaseUrl, payload.apiBaseUrl);
-      ChromeExtStorage.set(ChromeExtStorageKey.AuthBaseUrl, payload.authBaseUrl);
-      // mixpanel config
-      // mixpanel.init(payload.mixpanelToken);
+      whenTabActive(tab, () => helpers.doCrossMessageRequest(tab, payload));
       break;
     case CommonEventType.ImageDataRequest:
-      helpers.doImageDataRequest(tab, payload);
+      whenTabActive(tab, () => helpers.doImageDataRequest(tab, payload));
       break;
     case CommonEventType.DocumentInfoResponse:
-      CommunicationSettings.apiBaseUrl = CommunicationSettings.apiBaseUrl || API_BASE_URL;
-      CommunicationSettings.token = null;
       helpers.doPageAnnotationsRequest(tab.id!, payload).then(({ tabId, total }) => {
         if (tabId === tab.id && total !== null) {
           helpers.updateBadgeText(tab.id!, total);
