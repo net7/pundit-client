@@ -44,6 +44,7 @@ export default {
   "editmodal#ai_generate": "Generate",
   "editmodal#ai_save_all": "Save all",
   "editmodal#ai_placeholder": "What should the AI do?",
+  "editmodal#ai_page_text_notice": "Only the first {limit} characters of the page text are sent to the AI.",
   "editmodal#ai_annotation_type": "Annotation type:",
   "editmodal#ai_type_comment": "Comment",
   "editmodal#ai_type_highlight": "Highlight",
