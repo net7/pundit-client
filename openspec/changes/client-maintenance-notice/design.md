@@ -147,7 +147,7 @@ With the API down, Pundit can show nothing and save nothing, so hiding it loses 
 
 A new standalone, OnPush component `pnd-maintenance-notice`, rendered by `AppComponent` in place of `main-layout`. It reuses the markup and the classes of Pundit's sidebar, so it looks like Pundit, with only the notice in it:
 - the Pundit logo opens and closes the sidebar, which pushes the page aside like Pundit's (body class of the expanded sidebar); it starts open;
-- the header shows a short status where the user name would be (a warning dot and "Maintenance", "Update required" or "Reload required"), and Pundit's actions (whole page, notebooks, ontologies) disabled, with the tooltip "Not available right now", next to the working close button;
+- the header shows a short status where the user name would be (a warning dot and "Maintenance" or "Pundit update required"), and Pundit's actions (whole page, notebooks, ontologies) disabled, with the tooltip "Not available right now", next to the working close button;
 - the content is the notice, title and text, `role="alert"`, part of the sidebar (warning border on the left, no card), never dismissible;
 - while the sidebar is collapsed, a warning dot on the logo names the notice;
 - a warning toast with the same title and text, through the real `ToastService` and `pnd-toast`, dismissible and closing after 10 s.
@@ -160,10 +160,12 @@ Keys in `en_US.maintenance.ts`, spread into `en_US.ts`:
 |---|---|
 | `maintenance#title` | Pundit is under maintenance |
 | `maintenance#text` | Annotations are not available for now. Please try again later. |
-| `maintenance#outdated_ext_title` | Update Pundit |
-| `maintenance#outdated_ext_text` | This version of Pundit no longer works. Chrome installs the new version automatically as soon as it is available. Until then, annotations are not available. |
-| `maintenance#outdated_embed_title` | Pundit has been updated |
-| `maintenance#outdated_embed_text` | Reload the page to keep annotating. |
+| `maintenance#outdated_ext_label` | Pundit update required |
+| `maintenance#outdated_ext_title` | This version of Pundit is out of date |
+| `maintenance#outdated_ext_text` | Chrome installs the new version automatically as soon as it is available. Until then, annotations are not available. |
+| `maintenance#outdated_embed_label` | Pundit update required |
+| `maintenance#outdated_embed_title` | This version of Pundit is out of date |
+| `maintenance#outdated_embed_text` | Annotations will be available again as soon as the page loads the new version. |
 The notice `id` is not used for dismissal: the notice replaces Pundit, so it is never dismissible.
 
 ## Server contract (pundithomex, already implemented)
@@ -194,8 +196,8 @@ The client relies on:
    - switch off the annotation server.
 3. As soon as the new API and the new embed (≥ 1.19.0) are online, even while the new extension is still in review on the store:
    - set `CLIENT_NOTICE_MAX_CLIENT_VERSION=1.18.0`, then `php artisan config:cache`;
-   - the new embed sees no notice and works; pages still running the old embed show "Reload the page", which loads the new one;
-   - old extensions (≤ 1.18.0.x) show "Update Pundit". Its text makes no promise about when: "Chrome installs the new version automatically as soon as it is available. Until then, annotations are not available." It stays true during the review;
+   - the new embed sees no notice and works; pages still running the old embed say that annotations come back as soon as the page loads the new version;
+   - old extensions (≤ 1.18.0.x) show "This version of Pundit is out of date". Its text makes no promise about when: "Chrome installs the new version automatically as soon as it is available. Until then, annotations are not available." It stays true during the review;
    - new extensions (≥ 1.19.0), once published and installed, see nothing.
 4. When almost everyone has updated: `CLIENT_NOTICE_ACTIVE=false`.
 
@@ -212,7 +214,7 @@ The client relies on:
    - the notice in a Pundit sidebar, with the toast, and Pundit's actions disabled;
    - no SSO or search request in the Network panel.
 4. Edit the file, then wait for the next read: up to 5 minutes, or switch to another tab and back after 60 seconds:
-   - add `"appliesTo":{"maxClientVersion":"1.18.0"}` → "Update Pundit" on a 1.18.0.x extension;
+   - add `"appliesTo":{"maxClientVersion":"1.18.0"}` → "This version of Pundit is out of date" on a 1.18.0.x extension;
    - change it to `"1.17.0"` → no notice;
    - empty `notices` → Pundit starts and loads the session and the data without reloading the page;
    - back to the notice → Pundit stops and its highlights disappear;
@@ -221,7 +223,7 @@ The client relies on:
 
 ## Risks / Trade-offs
 
-- [The embed sees "update" texts while its old bundle is still online] → the embed text is "Reload the page", which is right once the new embed is deployed; the runbook redeploys the embed before setting `maxClientVersion`.
+- [The embed sees "update" texts while its old bundle is still online] → the embed text asks for no reload, since a reload helps only once the new embed is online: it says that annotations come back as soon as the page loads the new version; the runbook redeploys the embed before setting `maxClientVersion`.
 - [PHP down: no notice, old errors come back] → accepted by the server design; nginx-level maintenance must not cover the route.
 - [The host page's CSP `connect-src` blocks the embed's request] → failed read, no notice; same limit as every embed API call today.
 - [Startup slower by the status request] → bounded at ~3.5 s, usually far less; no change without a status URL.
@@ -239,3 +241,7 @@ The client relies on:
 ## Open Questions
 
 None. The texts of D7 are approved.
+
+## Text update (2026-11-30)
+
+The outdated notice texts were reviewed: the header label is "Pundit update required" for both the extension and the embed, the title "This version of Pundit is out of date" for both (it describes the client, it does not claim the update already happened), and the texts no longer repeat the title. The embed text no longer asks for a reload: a reload does nothing while the new version is not online yet.

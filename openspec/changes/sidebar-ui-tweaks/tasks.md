@@ -19,7 +19,22 @@
 - [x] 3.1 `svg-icon.html`: custom `full-page` icon (page with speech bubble)
 - [x] 3.2 `sidebar-layout.html`: page annotations tab after notebooks and ontologies
 
-## 4. Verification
+## 4. Labels and notices
 
-- [x] 4.1 `npm test` and `npm run lint` green
-- [ ] 4.2 Manual: tabs exclusive; header order and icon; bar buttons fit and create each type; first page annotation right below the bar
+- [x] 4.1 `en_US.ts`: semantic subject label "Link" instead of "About" (edit modal and annotation cards)
+- [x] 4.2 AI request section: optional `notice` under the instructions; the page modal passes "Only the first {limit} characters of the page text are sent to the AI." with `PAGE_TEXT_LIMIT`
+- [x] 4.3 Specs: notice key in en_US and in the page modal params
+
+## 5. PDF viewer sidebar
+
+- [x] 5.1 `PdfService.onScroll`: move only the annotations container (not `pnd-maintenance-content`), no error without it
+- [x] 5.2 Maintenance notice content fixed under the header
+- [x] 5.3 Specs: `pdf.service.spec.ts`
+
+## 6. Verification
+
+
+- [x] 6.1 `npm test` and `npm run lint` green
+- [ ] 6.2 Manual: tabs exclusive; header order and icon; bar buttons fit and create each type; first page annotation right below the bar
+- [x] 6.3 Headless check of the PDF viewer: after a 2000px scroll the maintenance notice stays under the header
+- [ ] 6.4 Manual: "Link" label on semantic cards and in the edit modal; page text notice in the AI modal on the page only
