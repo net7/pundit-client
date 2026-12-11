@@ -320,8 +320,21 @@ export class MainLayoutAppEventsHandler implements LayoutHandler {
         focus: true
       });
     }
+    // Without an explicit label the button falls back to editmodal#save
+    // ("Save comment"), which is wrong on a semantic or tags-only annotation.
+    // Same labels as when editing an existing annotation.
+    let saveButtonLabel: string;
+    if (type === 'commenting') {
+      saveButtonLabel = _t('editmodal#save');
+    } else if (type === 'linking') {
+      saveButtonLabel = _t('editmodal#save_semantic');
+    } else {
+      saveButtonLabel = _t('editmodal#save_tags');
+    }
+
     return {
       textQuote: pendingAnnotation.subject.pageTitle || pendingAnnotation.subject.pageContext,
+      saveButtonLabel,
       validation: {
         required: {
           condition: isTagging ? 'OR' : 'AND'

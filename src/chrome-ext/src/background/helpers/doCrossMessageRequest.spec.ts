@@ -235,3 +235,39 @@ describe('doCrossMessageRequest identifiers (design D3)', () => {
     expect(AnnotationModel.get).toHaveBeenCalledWith('a'.repeat(64));
   });
 });
+
+describe('doCrossMessageRequest keepalive', () => {
+  const sendMessage = jest.fn();
+  const getPlatformInfo = jest.fn();
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.clearAllMocks();
+    (globalThis as any).chrome = { tabs: { sendMessage }, runtime: { getPlatformInfo } };
+  });
+
+  afterEach(() => {
+    jest.clearAllTimers();
+    jest.useRealTimers();
+  });
+
+  /** Chrome stops the worker, aborting the fetch, when a response takes more than 30 s. */
+  it('keeps the worker alive while a request is pending, and answers it when it settles', async () => {
+    let settle!: (value: unknown) => void;
+    (AnnotationModel.create as jest.Mock).mockReturnValue(new Promise((resolve) => { settle = resolve; }));
+
+    doCrossMessageRequest({ id: 7 }, { messageId: 'm1', requestId: CrossMsgRequestId.AnnotationCreate, args: [{}] });
+    await jest.advanceTimersByTimeAsync(60_000);
+
+    expect(getPlatformInfo).toHaveBeenCalled();
+    expect(sendMessage).not.toHaveBeenCalled();
+
+    settle(axiosResponse(201, { id: 'a1' }));
+    await jest.advanceTimersByTimeAsync(0);
+    const pings = getPlatformInfo.mock.calls.length;
+    await jest.advanceTimersByTimeAsync(60_000);
+
+    expect(answer(sendMessage)).toEqual({ messageId: 'm1', response: { status: 201, data: { id: 'a1' } } });
+    expect(getPlatformInfo).toHaveBeenCalledTimes(pings);
+  });
+});

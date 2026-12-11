@@ -13,6 +13,7 @@ import {
   ClientStatusModel
 } from '../../../../common/models';
 import { hasApiAccess, openSiteAccessTab } from './apiAccess';
+import { keepWorkerAlive } from './keepWorkerAlive';
 
 // webpack build env variables
 declare const STATUS_URL: string;
@@ -167,7 +168,8 @@ export const doCrossMessageRequest = (tab: any, payload: any) => {
   const handler = entry && (typeof entry === 'function' ? entry : entry.local);
   const request$ = handler ? handler(args, tab) : undefined;
   if (request$) {
-    Promise.resolve(request$)
+    // a request longer than 30 s would otherwise stop the worker and never be answered
+    keepWorkerAlive(Promise.resolve(request$))
       .then((response) => {
         chrome.tabs.sendMessage(tab.id, {
           type: CommonEventType.CrossMsgResponse,
